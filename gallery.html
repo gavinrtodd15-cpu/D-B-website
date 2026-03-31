@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — D&B Events</title>
+  <meta name="description" content="Browse D&B Events' photo gallery — tents, tables, lighting, and styled events for weddings, parties, and outdoor celebrations." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative;
+      max-width: 800px;
+      width: 90%;
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .lightbox-img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      background: linear-gradient(135deg, var(--champagne), var(--border));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+    }
+    .lightbox-caption {
+      padding: 20px 28px;
+      color: var(--warm-white);
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      color: var(--warm-white);
+      font-size: 1.4rem;
+      background: rgba(0,0,0,0.5);
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      border: none;
+      transition: background var(--transition);
+    }
+    .lightbox-close:hover { background: rgba(0,0,0,0.8); }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <nav id="navbar" class="solid">
+    <a href="index.html" class="nav-logo"><img src="images/Logo Tent Only.png" alt="D&B Events logo" />D&amp;B Events</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="btn btn-primary nav-cta">Get a Free Quote</a>
+    <button class="nav-toggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="nav-mobile">
+    <button class="mobile-close" aria-label="Close menu">✕</button>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-primary">Get a Free Quote</a>
+  </div>
+
+  <!-- ===== Page Hero ===== -->
+  <section class="page-hero">
+    <span class="section-label">Our Work</span>
+    <h1>Every Event Tells<br><em>a Story</em></h1>
+    <p>A glimpse into some of the beautiful events we've had the privilege of bringing to life.</p>
+  </section>
+
+  <!-- ===== Gallery ===== -->
+  <section style="padding: var(--section-pad);">
+    <div class="container">
+
+      <!-- Filter Buttons -->
+      <div class="gallery-category-filter fade-in">
+        <button class="filter-btn active" data-filter="all">All Events</button>
+        <button class="filter-btn" data-filter="weddings">Weddings</button>
+        <button class="filter-btn" data-filter="birthdays">Birthdays & Milestones</button>
+        <button class="filter-btn" data-filter="showers">Showers & Brunches</button>
+        <button class="filter-btn" data-filter="corporate">Corporate</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-full-grid fade-in">
+
+        <div class="gallery-full-item wide" data-category="weddings"
+             data-emoji="💍" data-caption="Elegant Garden Wedding — June 2024">
+          <div class="gallery-full-thumb">💍</div>
+          <div class="gallery-overlay">
+            <span class="gallery-overlay-text">Elegant Garden Wedding</span>
+          </div>
+        </div>
+
+        <div class="gallery-full-item" data-category="weddings"
+             data-emoji="⛺" data-caption="Sailcloth Tent Reception — September 2024">
+          <div class="gallery-full-thumb">⛺</div>
+          <div class="gallery-overlay">
+            <span class="gallery-overlay-text">Sailcloth Tent Reception</span>
+          </div>
+        </div>
+
+        <div class="gallery-full-item" data-category="birthdays"
+             data-emoji="🎂" data-caption="50th Birthday Celebration — August 2024">
+          <div class="gallery-full-thumb">🎂</div>
+          <div class="gallery-overlay">
+            <span class="gallery-overlay-text">50th Birthday Celebration</span>
+          </div>
+        </div>
+
+        <div class="gallery-full-item" data-category="showers"
+             data-emoji="🌸" data-caption="Garden Bridal Shower — May 2024">
+          <div class="gallery-full-thumb">🌸</div>
+          <div class="gallery-overlay">
+            <span class="gallery-overlay-text">Garden Bridal Shower</span>
+          </div>
+        </div>
+
+        <div class="gallery-full-item wide" data-category="showers"
+             data-emoji="👶" data-caption="Boho Baby Shower — April 2024">
+          <div class="gallery-full-thumb">👶</div>
+          <div class="gallery-overlay">
+            <span class="gallery-overlay-text">Boho Baby Shower</span>
+          </div>
+        </div>
+
+        <div class="gallery-full-item" data-category="weddings"
+             data-emoji="🕯️" data-caption="Candlelit Outdoor Reception — October 2024">
+          <div class="gallery-full-thumb">🕯️</div>
+          <div class="gallery-overlay">
+            <span class="gallery-overlay-text">Candlelit Outdoor Reception</span>
+          </div>
+        </div>
+
+        <div class="gallery-full-item" data-category="corporate"
+             data-emoji="🏢" data-caption="Corporate Gala — November 2024">
+          <div class="gallery-full-thumb">🏢</div>
+          <div class="gallery-overlay">
+            <span class="gallery-overlay-text">Corporate Gala</span>
+          </div>
+        </div>
+
+        <div class="gallery-full-item" data-category="birthdays"
+             data-emoji="🎉" data-caption="Sweet 16 Celebration — July 2024">
+          <div class="gallery-full-thumb">🎉</div>
+          <div class="gallery-overlay">
+            <span class="gallery-overlay-text">Sweet 16 Celebration</span>
+          </div>
+        </div>
+
+        <div class="gallery-full-item wide" data-category="weddings"
+             data-emoji="💒" data-caption="Rustic Farm Wedding — August 2024">
+          <div class="gallery-full-thumb">💒</div>
+          <div class="gallery-overlay">
+            <span class="gallery-overlay-text">Rustic Farm Wedding</span>
+          </div>
+        </div>
+
+        <div class="gallery-full-item" data-category="showers"
+             data-emoji="🌿" data-caption="Outdoor Brunch Shower — June 2024">
+          <div class="gallery-full-thumb">🌿</div>
+          <div class="gallery-overlay">
+            <span class="gallery-overlay-text">Outdoor Brunch Shower</span>
+          </div>
+        </div>
+
+        <div class="gallery-full-item" data-category="corporate"
+             data-emoji="🌟" data-caption="Awards Ceremony — December 2024">
+          <div class="gallery-full-thumb">🌟</div>
+          <div class="gallery-overlay">
+            <span class="gallery-overlay-text">Awards Ceremony</span>
+          </div>
+        </div>
+
+        <div class="gallery-full-item" data-category="birthdays"
+             data-emoji="🎈" data-caption="Backyard Birthday Party — August 2024">
+          <div class="gallery-full-thumb">🎈</div>
+          <div class="gallery-overlay">
+            <span class="gallery-overlay-text">Backyard Birthday Party</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Instagram Teaser ===== -->
+  <section style="padding: 60px 24px; background: var(--ivory); text-align:center;">
+    <div class="container fade-in">
+      <span class="section-label">Follow Along</span>
+      <h2 class="section-title" style="margin-bottom:12px;">See More on Instagram</h2>
+      <p style="color: var(--text-light); max-width: 440px; margin: 0 auto 28px; font-size:0.95rem;">
+        Follow <strong>@dbeventsco</strong> for daily inspiration, behind-the-scenes setups, and real events straight from our crew.
+      </p>
+      <a href="#" class="btn btn-outline-dark">Follow @dbeventsco</a>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-band">
+    <div class="container fade-in">
+      <span class="section-label">Start Planning</span>
+      <h2 class="section-title">Your Event Could Be Next</h2>
+      <p class="section-subtitle" style="margin: 0 auto 36px;">
+        Every one of those events started with a single conversation. Let's talk about yours.
+      </p>
+      <a href="contact.html" class="btn btn-primary" style="font-size:1rem; padding: 18px 44px;">
+        Request a Free Quote
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="color:white;"><img src="images/Logo Tent Only.png" alt="D&B Events logo" />D&amp;B Events</a>
+        <p>Making events memorable for years to come. Premium tent, table, and chair rentals for weddings, parties, and every celebration in between.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="Facebook">f</a>
+          <a href="#" class="social-link" aria-label="Instagram">in</a>
+          <a href="#" class="social-link" aria-label="Pinterest">p</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Tents & Canopies</a></li>
+          <li><a href="services.html">Tables & Chairs</a></li>
+          <li><a href="services.html">Linens & Décor</a></li>
+          <li><a href="services.html">Lighting</a></li>
+          <li><a href="services.html">China & Flatware</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Contact</h4>
+        <ul>
+          <li>
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.6 19.79 19.79 0 01.22 2.98 2 2 0 012.22 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            (267) 266-2316
+          </li>
+          <li>
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:dandbeventsllc@gmail.com">dandbeventsllc@gmail.com</a>
+          </li>
+          <li>
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            56 Patriot Dr, Chalfont, PA 18914
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 D&B Events. All rights reserved.</span>
+      <span>Tagline: "Making events memorable for years to come"</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose">✕</button>
+      <div class="lightbox-img" id="lightboxImg"></div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Lightbox
+    const lightbox   = document.getElementById('lightbox');
+    const lbImg      = document.getElementById('lightboxImg');
+    const lbCaption  = document.getElementById('lightboxCaption');
+    const lbClose    = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.gallery-full-item').forEach(item => {
+      item.addEventListener('click', () => {
+        lbImg.textContent     = item.dataset.emoji || '📷';
+        lbCaption.textContent = item.dataset.caption || '';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
